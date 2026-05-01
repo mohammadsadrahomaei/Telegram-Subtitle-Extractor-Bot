@@ -1,0 +1,7 @@
+import os
+
+class Config(object):
+    BOT_TOKEN = "8753120694:AAG0aEHGtG9lbMbgOQx4MUN0BabKSrVNtZ8"
+    APP_ID ="39253254"
+    API_HASH = "34b3d3d13a6139e9db9e04f651f624d1"
+    AUTH_USERS = {8111187671, 535298541}

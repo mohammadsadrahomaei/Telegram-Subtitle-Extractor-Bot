@@ -1,11 +1,8 @@
 from pyrogram import filters
 from pyrogram import Client as trojanz
 from pyrogram.types import InlineKeyboardMarkup, InlineKeyboardButton
-
 from config import Config
 from script import Script
-
-from helpers.progress import PRGRS
 from helpers.tools import clean_up
 from helpers.download import download_file, DATA
 from helpers.ffmpeg import extract_audio, extract_subtitle
@@ -66,23 +63,6 @@ async def cb_handler(client, query):
         await query.answer()
         await query.message.delete()
         await download_file(client, query.message)
-
-
-    elif query.data == "progress_msg":
-        try:
-            msg = "Progress Details...\n\nCompleted : {current}\nTotal Size : {total}\nSpeed : {speed}\nProgress : {progress:.2f}%\nETA: {eta}"
-            await query.answer(
-                msg.format(
-                    **PRGRS[f"{query.message.chat.id}_{query.message.message_id}"]
-                ),
-                show_alert=True
-            )
-        except:
-            await query.answer(
-                "Processing your file...",
-                show_alert=True
-            )
-
 
     elif query.data == "close": 
         await query.message.delete()  

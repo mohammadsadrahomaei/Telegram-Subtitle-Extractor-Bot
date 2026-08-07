@@ -16,9 +16,6 @@ async def download_file(client, message):
     msg = await client.send_message(
         chat_id=message.chat.id,
         text="**Downloading your file to server...**",
-        reply_markup=InlineKeyboardMarkup([
-            [InlineKeyboardButton(text="Check Progress", callback_data="progress_msg")]
-        ]),
         reply_to_message_id=message.id
     )
     filetype = media.document or media.video

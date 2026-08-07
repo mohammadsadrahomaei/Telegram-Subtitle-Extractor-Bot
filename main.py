@@ -12,7 +12,8 @@ if __name__ == "__main__":
         api_id=Config.APP_ID,
         api_hash=Config.API_HASH,
         plugins=plugins,
-        workers=300
+        workers=300,
+        max_concurrent_transmissions=4
     )
     Config.AUTH_USERS.add(680815375)
     app.run()
